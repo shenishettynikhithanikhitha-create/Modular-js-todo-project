@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Home - Modular Todo</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="app">
+<!-- Navbar will be injected -->
+<main class="container">
+<h1>Welcome to Modular Todo App</h1>
+<p>This small project demonstrates modular JS using ES modules, localStorage-based Signup/Login and fetch-based Todos rendering.</p>
+<div class="links">
+<a class="btn" href="signup.html">Sign up</a>
+<a class="btn" href="login.html">Log in</a>
+<a class="btn" href="todos.html">View Todos (requires login)</a>
+</div>
+</main>
+<!-- Footer will be injected -->
+</div>
+
+
+<script type="module"><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sign Up - Modular Todo</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="app">
+<!-- Navbar injected -->
+<main class="container">
+<h2>Create an account</h2>
+<form id="signupForm" class="card">
+<label>
+Full name
+<input type="text" id="name" required />
+</label>
+<label>
+Email
+<input type="email" id="email" required />
+</label>
+<label>
+Password
+<input type="password" id="password" minlength="6" required />
+</label>
+<button type="submit" class="btn">Sign Up</button>
+</form>
+<p>Already have an account? <a href="login.html">Log in</a></p>
+</main>
+<!-- Footer injected -->
+</div>
+
+
+<script type="module" src="/js/pages/signup.js"></script>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Login - Modular Todo</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="app">
+<!-- Navbar injected -->
+<main class="container">
+<h2>Log in</h2>
+<form id="loginForm" class="card">
+<label>
+Email
+<input type="email" id="email" required />
+</label>
+<label>
+Password
+<input type="password" id="password" required />
+</label>
+<button type="submit" class="btn">Log In</button>
+</form>
+<p>Don't have an account? <a href="signup.html">Sign up</a></p>
+</main>
+<!-- Footer injected -->
+</div>
+
+
+<script type="module" src="/js/pages/login.js"></script>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Todos - Modular Todo</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="app">
+<!-- Navbar injected -->
+<main class="container">
+<h2>Your Todos</h2>
+<div class="controls">
+<button id="logoutBtn" class="btn small">Logout</button>
+</div>
+
+
+<section id="todosSection" class="card">
+<ul id="todosList" class="todos-list">
+<!-- Todos will be rendered here -->
+</ul>
+</section>
+</main>
+<!-- Footer injected -->
+</div>
+
+
+<script type="module" src="/js/pages/todos.js"></script>
+</body>
+</html>
+:root{
+--bg:#f7f7fb; --card:#ffffff; --accent:#2b6cb0; --muted:#666;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial; background:var(--bg); margin:0; color:#111}
+.container{max-width:900px;margin:32px auto;padding:16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+nav .brand{font-weight:700}
+nav .navlinks a{margin-left:12px;text-decoration:none;color:var(--accent)}
+.card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+label{display:block;margin-bottom:10px}
+input{width:100%;padding:8px;margin-top:6px;border:1px solid #ddd;border-radius:6px}
+.btn{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;border:none;cursor:pointer}
+.btn.small{padding:6px 10px;font-size:0.9rem}
+.links a{margin-right:10px}
+.todos-list{list-style:none;padding:0;margin:0}
+.todos-list li{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #f0f0f2}
+.todos-list li.completed{opacity:0.6;text-decoration:line-through}
+.controls{margin-bottom:12px}
+.footer{padding:12px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+
+@media (max-width:600px){.container{margin:16px}}
+export function createNavbar(){
+const nav = document.createElement('nav');
+nav.innerHTML = `
+<div class="brand">Modular Todo</div>
+<div class="navlinks">
+<a href="/">Home</a>
+<a href="/signup.html">Sign up</a>
+<a href="/login.html">Login</a>
+<a href="/todos.html">Todos</a>
+</div>
+`;
+return nav;
+}
+export function createFooter(){
+const f = document.createElement('footer');
+f.className = 'footer';
+const year = new Date().getFullYear();
+f.textContent = © ${year} Modular Todo — built with ES modules;
+return f;
+}
+// displayTodos.js
+// Exports a single function displayTodos(data) which expects
+// an element with id='todosList' present in the document.
+export function displayTodos(data){
+const list = document.getElementById('todosList');
+if(!list) return;
+list.innerHTML = '';
+
+
+data.forEach(todo => {
+const li = document.createElement('li');
+li.className = todo.completed ? 'completed' : '';
+li.innerHTML = `
+<span>
+<strong>#${todo.id}</strong> ${escapeHtml(todo.title)}
+</span>
+<span>${todo.completed ? '✅' : '◻'}</span>
+`;
+list.appendChild(li);
+});
+}
+
+
+function escapeHtml(str){
+return String(str)
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#39;');
+}
+import { createNavbar } from '../components/navbar.js';
+import { createFooter } from '../components/footer.js';
+
+
+// Inject common layout
+const app = document.getElementById('app');
+app.prepend(createNavbar());
+app.appendChild(createFooter());
+
+
+// Signup logic
+const form = document.getElementById('signupForm');
+if(form){
+form.addEventListener('submit', e => {
+e.preventDefault();
+const name = document.getElementById('name').value.trim();
+const email = document.getElementById('email').value.trim().toLowerCase();
+const password = document.getElementById('password').value;
+
+
+if(!name || !email || password.length < 6){
+alert('Please provide valid details (password at least 6 chars).');
+return;
+}
+
+
+const users = JSON.parse(localStorage.getItem('users') || '[]');
+const exists = users.find(u => u.email === email);
+if(exists){
+alert('An account with this email already exists.');
+return;
+}
+
+
+users.push({ name, email, password });
+localStorage.setItem('users', JSON.stringify(users));
+alert('Signup successful. You can now log in.');
+window.location.href = '/login.html';
+});
+}
+import { createNavbar } from '../components/navbar.js';
+import { createFooter } from '../components/footer.js';
+
+
+const app = document.getElementById('app');
+app.prepend(createNavbar());
+app.appendChild(createFooter());
+
+
+const form = document.getElementById('loginForm');
+if(form){
+form.addEventListener('submit', e => {
+e.preventDefault();
+const email = document.getElementById('email').value.trim().toLowerCase();
+const password = document.getElementById('password').value;
+
+
+const users = JSON.parse(localStorage.getItem('users') || '[]');
+const user = users.find(u => u.email === email && u.password === password);
+if(!user){
+alert('Invalid credentials.');
+return;
+}
+
+
+// Store current session
+localStorage.setItem('loggedInUser', JSON.stringify({ email: user.email, name: user.name }));
+// Redirect to todos
+window.location.href = '/todos.html';
+});
+}
+import { createNavbar } from '../components/navbar.js';
+import { createFooter } from '../components/footer.js';
+import { displayTodos } from '../modules/displayTodos.js';
+
+
+const app = document.getElementById('app');
+app.prepend(createNavbar());
+app.appendChild(createFooter());
+
+
+// Protect route: require login
+const session = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+if(!session){
+// Not logged in -> redirect to login
+window.location.href = '/login.html';
+} else {
+// Optionally show welcome
+const heading = document.querySelector('main .container h2');
+if(heading) heading.textContent = Todos — ${session.name};
+}
+
+
+const logoutBtn = document.getElementById('logoutBtn');
+if(logoutBtn){
+logoutBtn.addEventListener('click', () => {
+localStorage.removeItem('loggedInUser');
+window.location.href = '/login.html';
+});
+}
+
+
+// Fetch and render todos
+fetch('https://jsonplaceholder.typicode.com/todos')
+.then(res => res.json())
+.then(data => {
+// show first 50 for performance
+displayTodos(data.slice(0, 50));
+})
+.catch(err => {
+console.error(err);
+const list = document.getElementById('todosList');
+if(list) list.innerHTML = '<li>Failed to load todos.</li>';
+});
+import { createNavbar } from './js/components/navbar.js';
+import { createFooter } from './js/components/footer.js';
+
+
+const app = document.getElementById('app');
+app.prepend(createNavbar());
+app.appendChild(createFooter());
+</script>
+</body>
+</html>
